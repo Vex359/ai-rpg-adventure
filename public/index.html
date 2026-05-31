@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI RPG Adventure</title>
+    <link rel="stylesheet" href="style.css?v=4">
+</head>
+<body>
+
+<div id="particles"></div>
+<div id="vignette"></div>
+<div id="fog"></div>
+
+<div id="startScreen">
+    <div id="swordIcon">&#9876;</div>
+    <h1 id="title">AI RPG Adventure</h1>
+    <p id="tagline">Your story begins here...</p>
+    <p id="diffLabel">Choose your fate</p>
+    <div id="diffPicker">
+        <button class="diffBtn" data-diff="easy" onclick="pickDifficulty('easy')">
+            <span class="diffIcon">&#127808;</span>
+            <span class="diffName">Easy</span>
+            <span class="diffDesc">A gentle adventure</span>
+        </button>
+        <button class="diffBtn" data-diff="medium" onclick="pickDifficulty('medium')">
+            <span class="diffIcon">&#9876;</span>
+            <span class="diffName">Medium</span>
+            <span class="diffDesc">A balanced challenge</span>
+        </button>
+        <button class="diffBtn" data-diff="hard" onclick="pickDifficulty('hard')">
+            <span class="diffIcon">&#128293;</span>
+            <span class="diffName">Hard</span>
+            <span class="diffDesc">Danger at every turn</span>
+        </button>
+        <button class="diffBtn" data-diff="extreme" onclick="pickDifficulty('extreme')">
+            <span class="diffIcon">&#128128;</span>
+            <span class="diffName">Extreme</span>
+            <span class="diffDesc">The AI wants you dead</span>
+        </button>
+    </div>
+    <p id="hint">Powered by AI</p>
+</div>
+
+<div id="game" style="display:none;">
+
+    <div id="topBar">
+        <div id="hpBlock">
+            <div id="hpIcon">&#10084;</div>
+            <div id="hpInfo">
+                <div id="hpLabel">HP</div>
+                <div id="hpBarOuter">
+                    <div id="hpBarInner"></div>
+                </div>
+                <div id="hpText">100 / 100</div>
+            </div>
+        </div>
+        <div id="goalBlock">
+            <div id="goalIcon">&#127919;</div>
+            <div id="goalInfo">
+                <div id="goalLabel">GOAL</div>
+                <div id="goalText">...</div>
+            </div>
+        </div>
+        <div id="turnBlock">
+            <div id="turnIcon">&#9200;</div>
+            <div id="turnInfo">
+                <div id="turnLabel">TURNS</div>
+                <div id="turnText">10 / 10</div>
+            </div>
+        </div>
+        <div id="goldBlock">
+            <div id="goldIcon">&#9733;</div>
+            <div id="goldInfo">
+                <div id="goldLabel">GOLD</div>
+                <div id="goldAmount">20</div>
+            </div>
+        </div>
+    </div>
+
+    <div id="mainArea">
+        <div id="invBlock">
+            <div id="invHeader">Inventory</div>
+            <div id="invList"></div>
+        </div>
+        <div id="chatBlock">
+            <div id="story"></div>
+            <div id="inputArea">
+                <input
+                    id="action"
+                    placeholder="What do you do?"
+                    onkeydown="if(event.key==='Enter')sendAction()"
+                >
+                <button onclick="sendAction()">&#9654;</button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div id="gameOverScreen" style="display:none;">
+    <div id="gameOverContent">
+        <div id="gameOverIcon"></div>
+        <h2 id="gameOverTitle"></h2>
+        <p id="gameOverMsg"></p>
+        <p id="gameOverGoal"></p>
+        <div id="gameOverBtns">
+            <button id="reviewBtn" onclick="reviewChat()">Review Chat</button>
+            <button id="playAgainBtn" onclick="resetToStart()">Play Again</button>
+        </div>
+    </div>
+</div>
+
+<script src="script.js?v=4"></script>
+
+</body>
+</html>
